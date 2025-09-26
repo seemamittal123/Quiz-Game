@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            padding-top: 100px;
+        }
+
+        .question>:first-child {
+            width: 300px;
+            height: 50px;
+            padding: 10px;
+            background-color: rgb(0, 187, 255);
+            font-weight: bold;
+            color: white;
+            border-radius: 15px;
+        }
+
+        .question button:hover {
+            background-color: rgb(0, 229, 255);  
+        }
+
+        .btn {
+            background-color: burlywood;
+            width: 60px;
+            height: 30px;
+            border-radius: 10%;
+            color: white;
+            font-weight: bold;
+        }
+
+        #btn-design {
+            background-color: rgb(149, 245, 16);
+            width: 60px;
+            height: 30px;
+            border-radius: 10%;
+            color: white;
+            font-weight: bold;
+        }
+
+        #f-design {
+            background-color: rgb(235, 1, 1);
+            width: 60px;
+            height: 30px;
+            border-radius: 10%;
+            color: white;
+            font-weight: bold;
+        }
+
+        .result {
+            background-color: aqua;
+            height: 50px;
+            width: 30%;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+
+        .result:hover {
+            background-color: white;
+        }
+
+        #res {
+            background-color: rgba(105, 105, 105, 0.402);
+            width: 150px;
+            height: 50px;
+            border: 3px solid black;
+            font-weight: bold;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            border-radius: 5px;
+            align-items: center;
+        }
+
+        .res-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 20px;
+        }
+
+        .design {
+            background-color: rgba(12, 130, 233, 0.31);
+            width: 150px;
+            height: 50px;
+            border: 3px solid black;
+            font-weight: bold;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+    </style>
+    <div class="main-box">
+        <div class="container">
+            <div class="box">
+                <div class="question">
+                    <button>Java script is case sensetive.</button>
+                    <button class="btn" id="t" onclick="res(1)">TRUE</button>
+                    <button class="btn" id="f" onclick="res(0)">FALSE</button>
+                </div>
+                <div class="question">
+                    <button>Java script is use for designing.</button>
+                    <button class="btn" id="f" onclick="res(0)">TRUE</button>
+                    <button class="btn" id="t" onclick="res(1)">FALSE</button>
+
+                </div>
+                <div class="question">
+                    <button>Java script file saved with js extantion </button>
+                    <button class="btn" id="t" onclick="res(1)">TRUE</button>
+                    <button class="btn" id="f" onclick="res(0)">FALSE</button>
+                </div>
+                <div class="question">
+                    <button>CSS is stand for hyper text markup language</button>
+                    <button class="btn" id="f" onclick="res(0)">TRUE</button>
+                    <button class="btn" id="t" onclick="res(1)">FALSE</button>
+                </div>
+                <div class="question">
+                    <button>C is a mother laguage of other language</button>
+                    <button class="btn" id="t" onclick="res(1)">TRUE</button>
+                    <button class="btn" id="f" onclick="res(0)">FALSE</button>
+                </div>
+            </div>
+            <div class="res-btn">
+                <button class="result" onclick="R(0)">RESULT</button>
+                <div id="res"> </div>
+                <h1>/ 5</h1>
+            </div>
+        </div>
+    </div>
+    <script>
+        let count = 0;
+        function res(result) {
+            if (result === 1) {
+                count++;
+                let demo = document.getElementById('t');
+                demo.setAttribute("id", "btn-design");
+                demo.removeAttribute("class", "btn");
+                let demores = document.getElementById('f');
+                demores.removeAttribute("onclick", "res(0)");
+                demores.removeAttribute("id", "f");
+            }
+            else {
+                let demo = document.getElementById('f');
+                demo.setAttribute("id", "f-design");
+                demo.removeAttribute("class", "btn");
+                let demores = document.getElementById('t');
+                demores.removeAttribute("onclick", "res(1)");
+                demores.removeAttribute("id", "t");
+            }
+        }
+        function R() {
+            let demo = document.getElementById('res');
+            demo.setAttribute("class", "design");
+            demo.removeAttribute("id", "res");
+            demo.innerText = count;
+        }
+    </script>
+</body>
+
+</html>
